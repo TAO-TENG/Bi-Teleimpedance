@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="minder1_platform"
+              params="parent:='world'
+                      xyz:='0 0 0'
+                      rpy:='0 0 0'">
+
+    <link name="base_link">
+      <!-- TODO revise inertial -->
+      <inertial>
+        <mass value="125.0"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="1.391" ixy="0.004" ixz="0.0" iyy="6.853" iyz="0.0" izz="6.125"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://minder1_description/meshes/minder1/visual/platform.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0 "/>
+        <geometry>
+          <mesh filename="package://minder1_description/meshes/minder1/collision/platform.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <xacro:if value="${parent != ''}">
+      <!-- Gazebo requires a joint to a link called "world" for statically mounted robots -->
+      <xacro:if value="${parent == 'world'}">
+        <link name="${parent}" />
+      </xacro:if>
+      <joint name="${parent}_joint" type="fixed">
+        <origin xyz="${xyz}" rpy="${rpy}" />
+        <parent link="${parent}" />
+        <child  link="base_link" />
+      </joint>
+    </xacro:if>
+
+    <link name="mast_link">
+      <!-- TODO revise inertial -->
+      <inertial>
+        <mass value="2.0"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="1.391" ixy="0.004" ixz="0.0" iyy="6.853" iyz="0.0" izz="6.125"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://minder1_description/meshes/minder1/visual/mast.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0 "/>
+        <geometry>
+          <mesh filename="package://minder1_description/meshes/minder1/collision/mast.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="mast_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="base_link"/>
+      <child link="mast_link"/>
+    </joint>
+
+    <link name="gemini_336l_1_link">
+      <!-- TODO revise inertial -->
+      <inertial>
+        <mass value="0.5"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="1.391" ixy="0.004" ixz="0.0" iyy="6.853" iyz="0.0" izz="6.125"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://minder1_description/meshes/minder1/visual/gemini_336l.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0 "/>
+        <geometry>
+          <mesh filename="package://minder1_description/meshes/minder1/collision/gemini_336l.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="gemini_336l_1_joint" type="fixed">
+      <origin xyz="-0.11158 0 1.898" rpy="0 1.0472 0"/>
+      <parent link="base_link"/>
+      <child link="gemini_336l_1_link"/>
+    </joint>
+
+    <link name="gemini_336l_2_link">
+      <!-- TODO revise inertial -->
+      <inertial>
+        <mass value="0.5"/>
+        <origin xyz="0 0 0"/>
+        <inertia ixx="1.391" ixy="0.004" ixz="0.0" iyy="6.853" iyz="0.0" izz="6.125"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://minder1_description/meshes/minder1/visual/gemini_336l.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0 "/>
+        <geometry>
+          <mesh filename="package://minder1_description/meshes/minder1/collision/gemini_336l.stl"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="gemini_336l_2_joint" type="fixed">
+      <origin xyz="-0.11158 0 1.498" rpy="0 1.0472 0"/>
+      <parent link="base_link"/>
+      <child link="gemini_336l_2_link"/>
+    </joint>
+
+  </xacro:macro>
+</robot>

@@ -1,0 +1,11 @@
+zmq_bind_address: "tcp://192.168.10.14:5555"
+main_node_rate: 10
+zmq_topic_list: [
+  {
+    zmq_topic_name: "/right_leader_arm/control_interface/pose_to_torso_link",
+  }，
+  {
+    zmq_topic_name: "/left_leader_arm/control_interface/pose_to_torso_link",
+  }
+]
+

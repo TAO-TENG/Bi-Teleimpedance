@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="franka_robot"
+               params="arm_id
+                      joint_limits
+                      kinematics
+                      inertials
+                      dynamics
+                      parent:='world'
+                      xyz:='0 0 0'
+                      rpy:='0 0 0'
+                      has_wrench_sensor:='false'
+                      right_angle_adapter:='false'
+                      ee_id:=''">
+    <xacro:include filename="$(find minder1_description)/robots/common/utils.xacro"/>
+
+    <xacro:include filename="$(find minder1_description)/robots/common/franka_arm.xacro"/>
+
+    <xacro:franka_arm
+        arm_id="${arm_id}"
+        connected_to="${parent}"
+        xyz="${xyz}"
+        rpy="${rpy}"
+        joint_limits="${joint_limits}"
+        kinematics="${kinematics}"
+        inertials="${inertials}"
+        dynamics="${dynamics}"
+        has_wrench_sensor="${has_wrench_sensor}"
+        right_angle_adapter="${right_angle_adapter}"
+    />
+
+    <xacro:if
+        value="${ee_id == 'franka' or ee_id == 'franka_fixed' or ee_id == 'franka_umi' or ee_id == 'franka_umi_fixed'}">
+      <xacro:include filename="$(find minder1_description)/end_effectors/common/franka_hand.xacro"/>
+      <xacro:include filename="$(find minder1_description)/end_effectors/common/utils.xacro"/>
+
+      <xacro:if value="${right_angle_adapter}">
+        <xacro:property name="xyz" value="0.04 0 0.04"/>
+        <xacro:property name="rpy" value="0 ${pi/2} 0"/>
+      </xacro:if>
+
+      <xacro:unless value="${right_angle_adapter}">
+        <xacro:property name="xyz" value="0 0 0"/>
+        <xacro:property name="rpy" value="0 0 0"/>
+      </xacro:unless>
+
+      <xacro:franka_hand
+          connected_to="${arm_id}_link9"
+          arm_id="${arm_id}"
+          ee_id="${ee_id}"
+          rpy="${rpy}"
+          xyz="${xyz}"
+      />
+    </xacro:if>
+
+  </xacro:macro>
+</robot>

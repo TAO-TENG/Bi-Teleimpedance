@@ -1,0 +1,13 @@
+################# Shared configs #################
+
+workspace: '~/openmind_ws'
+
+bag_dir_name: 'bag'
+data_dir_name: 'data'
+train_dir_name: "train"
+model_dir_name: "model"
+ckpt_dir_name: "ckpt"
+
+mission_dir_name: "mission"
+
+dataset_record_file: 'dataset'

@@ -1,0 +1,22 @@
+max_log_num: 50
+
+main_node_rate: 10 # hz
+
+mqtt_broker: "100.88.165.46"
+mqtt_port: 8083
+mqtt_username: "Curi_F2"
+mqtt_password: "clover"
+mqtt_client_id_prefix: "Curi-F2"
+zmq_bind_address: "tcp://192.168.10.14:5555"
+
+mqtt_to_zmq_translation: [
+  {
+    zmq_topic_name: "/right_leader_arm/control_interface/pose_to_torso_link",
+    mqtt_topic_name: "/right_leader_arm/control_interface/pose_to_torso_link"
+  },
+  {
+    zmq_topic_name: "/left_leader_arm/control_interface/pose_to_torso_link",
+    mqtt_topic_name: "/left_leader_arm/control_interface/pose_to_torso_link"
+  }
+]
+

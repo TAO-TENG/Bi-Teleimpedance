@@ -1,0 +1,6 @@
+string task_file
+float32 delay
+---
+string[] arm_result
+---
+string[] arm_acknowledge_result

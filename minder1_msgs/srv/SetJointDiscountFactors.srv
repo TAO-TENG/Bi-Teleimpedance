@@ -1,0 +1,10 @@
+# Set joint discount factors that affect the motion generation behavior using ruckig
+
+float64[7] max_velocity_discounts
+float64[7] max_acceleration_discounts
+float64[7] max_jerk_discounts
+---
+uint8 SUCCEEDED=0
+uint8 FAILED=1
+uint8 result_status
+string result_msg

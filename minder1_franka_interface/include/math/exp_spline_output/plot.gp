@@ -1,0 +1,17 @@
+set terminal pngcairo size 1200,400 font 'Arial,10'
+set output 'test5.png'
+set multiplot layout 1,3 title 'Test 5: More Nodes'
+set grid
+set title 'y(x) = y_0 * e^{z(x)}'
+set xlabel 'x'
+set ylabel 'y(x)'
+plot 'data_y.txt' with lines lw 2 title 'y(x)', 'nodes_y.txt' with points pt 7 ps 1.5 lc rgb 'red' title 'nodes'
+set title 'z(x) = ln(y)'
+set xlabel 'x'
+set ylabel 'z(x)'
+plot 'data_z.txt' with lines lw 2 title 'z(x)', 'nodes_z.txt' with points pt 7 ps 1.5 lc rgb 'red' title 'nodes'
+set title 'r(x) = z''(x) Growth Rate'
+set xlabel 'x'
+set ylabel 'r(x)'
+plot 'data_r.txt' with lines lw 2 title 'r(x)', 'nodes_r.txt' with points pt 7 ps 1.5 lc rgb 'red' title 'nodes'
+unset multiplot

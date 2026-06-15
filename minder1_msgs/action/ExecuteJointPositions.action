@@ -1,0 +1,27 @@
+# Execute the joint states goal for the planning group
+
+# Requests
+# group_name: The group to be controlled
+# goal_type: Type of the goal positions. Could be ABSOLUTE, RELATIVE or HOME. If set as HOME, goal_positions will
+#            be ignored and the default values [0, -M_PI_4, 0, -3 * M_PI_4, 0, M_PI_2, M_PI_4] will be used.
+# goal_positions: Goal joint positions in radians for revolute joints and meter for linear joints
+# tolerance [opt]: Tolerance for considering the goal has been reached, default 0.01 m/rad
+
+float64 DEFAULT_TOL=0.01
+uint8 ABSOLUTE=0
+uint8 RELATIVE=1
+uint8 HOME=2
+
+string group_name
+
+float64[] goal_positions
+uint8 goal_type
+
+float64 tolerance
+---
+uint8 SUCCEEDED=0
+uint8 FAILED=1
+uint8 result_status
+string result_msg
+---
+float64[] current_positions

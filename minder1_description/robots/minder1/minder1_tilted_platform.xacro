@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="minder1_tilted_platform"
+              params="parent:='world'
+                      xyz:='0 0 0.786'
+                      rpy:='0 0 0'">
+    <link name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.235733219546904 0.000233420333349745 -0.303180562170291"
+        rpy="0 0 0" />
+      <mass
+        value="118.900127017301" />
+      <inertia
+        ixx="3.77922304668898"
+        ixy="-0.000140085062903995"
+        ixz="0.000279430540132911"
+        iyy="5.74742554699503"
+        iyz="-0.00012063033858365"
+        izz="8.24245009510893" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0"/>
+      <geometry>
+        <mesh
+          filename="package://minder1_description/meshes/minder1/tilted_platform/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://minder1_description/meshes/minder1/tilted_platform/base_link.STL" />
+      </geometry>
+    </collision>
+    </link>
+    
+    <xacro:if value="${parent != ''}">
+      <!-- Gazebo requires a joint to a link called "world" for statically mounted robots -->
+      <xacro:if value="${parent == 'world'}">
+        <link name="${parent}" />
+      </xacro:if>
+      <joint name="${parent}_joint" type="fixed">
+        <origin xyz="${xyz}" rpy="${rpy}" />
+        <parent link="${parent}" />
+        <child  link="base_link" />
+      </joint>
+    </xacro:if>
+
+    <link
+    name="Torso_Link">
+      <inertial>
+        <origin
+          xyz="0.00707235615624366 -1.85597687055082E-08 0.0748870039317834"
+          rpy="0 0 0" />
+        <mass
+          value="2.36175924601202" />
+        <inertia
+          ixx="0.0100070353523762"
+          ixy="2.61612558699609E-09"
+          ixz="0.00163980988491445"
+          iyy="0.011154883266814"
+          iyz="4.30877557158066E-10"
+          izz="0.00933985716896608" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://minder1_description/meshes/minder1/tilted_platform/Torso_Link.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://minder1_description/meshes/minder1/tilted_platform/Torso_Link.STL" />
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="Torso_Joint" type="fixed">
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <parent
+        link="base_link" />
+      <child
+        link="Torso_Link" />
+      <axis
+        xyz="0 0 0" />
+    </joint>
+  </xacro:macro>
+</robot>

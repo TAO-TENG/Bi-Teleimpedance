@@ -1,0 +1,265 @@
+# This should be the same as the yaml file name
+model_class: "dp_left"
+
+################# Shared configs #################
+
+train_id: 0
+
+# Options include "joint" "ee_pose" "joint_wrench" "ee_pose_wrench"
+action_type: "joint"
+
+# Set to true if using diffusion in the form of EBM
+train_energy: false
+
+#"include_prior_actions" or "classic"
+predict_mode: "classic"
+# The length of the prior action horizon currently must be equal to the action horizon
+traj_inpainting_params: {
+  "predict_horizon": 16,
+  "action_horizon": 8,
+  "prior_action_horizon": 8,
+  "obs_horizon": 1,
+}
+
+joint_positions_sequence: ["joint_positions_1", "joint_positions_2"]
+
+ee_poses_sequence: ["ee_pose_1"]
+
+ee_wrenches_sequence: ["ee_wrench_1"]
+
+cameras_sequence: ["camera_1", "camera_3", "camera_4"]
+
+point_clouds_sequence: ["point_cloud_1"]
+
+action_sequence_joint: ["joint_positions_1", "joint_positions_2"]
+
+action_sequence_joint_wrench: ["joint_positions_1", "ee_wrench_1", "joint_positions_2"]
+
+action_sequence_ee_pose: ["ee_pose_1", "joint_positions_2"]
+
+action_sequence_ee_pose_wrench: ["ee_pose_1", "ee_wrench_1", "joint_positions_2"]
+
+topic_keys: {
+  "/left_arm/camera_1/camera/image_raw/compressed": "camera_1",
+  "/gemini_336l_2/color/image_raw/compressed": "camera_3",
+  "/gemini_336l_2/depth/image_raw/compressedDepth": "camera_4",
+  "/left_arm/control_interface/joint_states": "joint_positions_1",
+  "/left_arm/franka_gripper_interface/state": "joint_positions_2",
+  "/left_arm/control_interface/pose": "ee_pose_1",
+  "/left_arm/control_interface/sensor_ee_wrench_to_link0": "ee_wrench_1",
+  "/gemini_336l_2/depth/points": "point_cloud_1",
+}
+
+image_input_width: 320
+image_input_height: 240
+
+#The robot can be controller in two types of formulation:
+# 1.The robot is controlled with joint position commands where the 9 dim command is:
+# [l_arm_j1, ... l_arm_j7, l_gripper_j1, task_completeness_indicator]
+# 2.The robot is controlled with cartesian EE pose and desired contact wrench with a total dim of 11:
+# [left_px, ..., left_az, ..., left_j1, task_completeness_indicator] where vector n and a are the first two
+#  columns of the rotation matrix.
+action_dim_joint: 9 # joint
+action_dim_ee_pose: 11 # ee_pose
+action_dim_joint_wrench: 15 # joint + wrench
+action_dim_ee_pose_wrench: 17 # ee_pose + wrench
+
+#------------- joint ---------------#
+action_max_joint: [
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+  1.0,
+  1.0
+]
+action_min_joint: [
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+  0.0,
+  -1.0
+]
+
+#----------- joint_wrench ----------#
+action_max_joint_wrench: [
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+30, 30, 30, 8, 8, 8,
+  1.0,
+  1.0
+]
+action_min_joint_wrench: [
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+-30, -30, -30, -8, -8, -8,
+  0.0,
+  -1.0
+]
+
+#------------ ee_pose --------------#
+action_max_ee_pose: [
+  1.0, 0.6, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+1.0,
+1.0
+]
+action_min_ee_pose: [
+0.1, -0.4, -0.1, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0,
+0.0,
+-1.0
+]
+
+#-------- ee_pose_wrench ----------#
+action_max_ee_pose_wrench: [
+  1.0, 0.6, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+  30, 30, 30, 8, 8, 8,
+  1.0,
+  1.0
+]
+action_min_ee_pose_wrench: [
+  0.1, -0.4, -0.1, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0,
+  -30, -30, -30, -8, -8, -8,
+  0.0,
+  -1.0
+]
+################# Convert ROS Bag #################
+
+high_freq_topics: {
+  "/left_arm/camera_1/camera/image_raw/compressed": ["CompressedImage", "camera_1"],
+  "/gemini_336l_2/color/image_raw/compressed": ["CompressedImage", "camera_3"],
+  "/gemini_336l_2/depth/image_raw/compressedDepth": ["CompressedDepthImage", "camera_4"],
+  "/left_arm/control_interface/joint_states": ["JointState", "joint_positions_1"],
+  "/left_arm/control_interface/pose": ["PoseStamped", "ee_pose_1"],
+  "/left_arm/control_interface/sensor_ee_wrench_to_link0": ["WrenchStamped", "ee_wrench_1"],
+  "/gemini_336l_2/depth/points": ["PointCloud2", "point_cloud_1"],
+}
+
+low_freq_topics: {
+  "/left_arm/franka_gripper_interface/state": ["Bool", "joint_positions_2"],
+}
+
+key_frame_topic: "/key_frame"
+
+###################### Training ######################
+
+# Training related params
+batch_size: 32
+obs_horizon: 1
+action_horizon: 16
+predict_horizon: 16
+epochs: 300
+weight_decay: 1e-5
+
+use_gpu: True
+gpu_id: 0
+
+save_freq: 20
+eval_freq: 10
+
+# Diffusion related params
+use_ddim: True
+num_diffusion_iters: 100
+num_inference_iters: 10
+
+#### Noise to be added to joint position and ee pose observations ####
+state_noise: 0.005
+
+#### Image related configs ####
+image_output_size: 64
+image_dropout_rate: 0.1
+
+# Maximum depth in the depth image (mm)
+depth_limit: 1100
+
+#### Joint position configs ####
+joint_position_input_size: 8
+joint_position_output_size: 128
+joint_position_dropout_rate: 0
+
+# The 16 values are: [l_arm_j1~j7, l_gripper_j, r_arm_j1~j7, r_gripper_j]
+joint_positions_max: [
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+  1.0,
+]
+joint_positions_min: [
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+  0.0,
+]
+
+#### End-effector pose configs ####
+ee_poses_input_size: 9
+ee_poses_output_size: 64
+ee_poses_dropout_rate: 0
+
+# The 14 values are: [l_arm_x, y, z, qx, qy, qz, qw, r_arm_x, y, z, qx, qy, qz, qw]
+# The real part w is standardized before normalization, so it is in the range [0, 1]
+ee_poses_max: [
+  1.0, 0.6, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0
+]
+ee_poses_min: [
+  0.1, -0.4, -0.1, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0
+]
+
+#### Wrench related configs ####
+ee_wrenches_input_size: 6
+ee_wrenches_output_size: 32
+ee_wrenches_dropout_rate: 0
+
+# The 12 values are: [l_fx, fy, fz, tx, ty, tz, r_fx, fy, fz, tx, ty, tz]
+# FT sensor: SRI M4313M2B
+ee_wrenches_max: [
+  30, 30, 30, 8, 8, 8
+]
+ee_wrenches_min: [
+  -30, -30, -30, -8, -8, -8
+]
+
+#### Point cloud related configs ####
+point_cloud: {
+  "n_output_channels": 128,
+  "num_points": 4096,
+  "use_pc_color": false,
+  "pointnet_type": "multi_stage_pointnet",
+  "point_downsample": true,
+}
+
+#### Data utilization ####
+data_skip_frames: 2
+
+#### WanDB I/O ####
+use_wandb: False
+wandb_project_name: 'openmind'
+
+
+##################### Inference #####################
+
+image_topics: {
+  "/left_arm/camera_1/camera/image_raw/compressed": "CompressedImage",
+  "/gemini_336l_2/color/image_raw/compressed": "CompressedImage",
+  "/gemini_336l_2/depth/image_raw/compressedDepth": "CompressedDepthImage",
+}
+
+ee_pose_topics: {
+  "/left_arm/control_interface/pose": "PoseStamped",
+}
+
+ee_wrench_topics: {
+  "/left_arm/control_interface/sensor_ee_wrench_to_link0": "WrenchStamped",
+}
+
+joint_state_topics: {
+  "/left_arm/control_interface/joint_states": "JointState",
+  "/left_arm/franka_gripper_interface/state": "Bool",
+}
+
+point_cloud_topics: {
+  "/gemini_336l_2/depth/points": "PointCloud2",
+}
+
+# Action to be executed when the model considered the task has been finished
+reset_action: [
+  0.261302, -0.227845, -0.340666, -1.90779, 0.66526, 2.40271, -0.229082,
+]
+
+q_delta_limit: 10  # rad
+
+gripper_state_threshold: 0.5
+
+completeness_threshold: 0.5
+
+############### Configs for Debugging ###############
+debug: False
+show_image: False

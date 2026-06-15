@@ -1,0 +1,22 @@
+{
+    "task_name": "Congee Serving Demo", 
+    "expected_duration": 25, 
+    "step_details": [
+        {
+            "step_id": 0, 
+            "step_type": "sleep", 
+            "sleep_time": 2
+        },
+        {
+            "step_id": 1, 
+            "step_type": "execute_sub_task", 
+            "sub_task_file": "/home/jf/ros2_humble/src/ros2_test01/config/tasks/task00.json", 
+            "description": "add_water"
+        }, 
+        {
+            "step_id": 2, 
+            "step_type": "sleep", 
+            "sleep_time": 2
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+# Set joint discount factors that affect the motion generation behavior using ruckig
+uint8 NORMAL=0
+uint8 ACCURATE=1
+uint8 FAST=2
+uint8 mode
+---
+uint8 SUCCEEDED=0
+uint8 FAILED=1
+uint8 result_status
+string result_msg

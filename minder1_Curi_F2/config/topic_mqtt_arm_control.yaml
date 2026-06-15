@@ -1,0 +1,20 @@
+mqtt_broker: "100.88.165.46"
+mqtt_port: 8083
+mqtt_username: "Curi_F2"
+mqtt_password: "clover"
+mqtt_client_id_prefix: "Curi-F2"
+
+main_node_rate: 10
+mqtt_to_ros_translation: [
+  {
+    ros_topic_type: "PoseStamped",
+    mqtt_topic_name: "/F2/right_leader_arm/pose_to_torso_link",
+    qos: "BEST_EFFORT"
+  },
+  {
+    ros_topic_type: "PoseStamped",
+    mqtt_topic_name: "/F2/left_leader_arm/pose_to_torso_link",
+    qos: "BEST_EFFORT"
+  }
+]
+

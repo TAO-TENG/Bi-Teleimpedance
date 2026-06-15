@@ -1,0 +1,165 @@
+# This should be the same as the yaml file name
+model_class: "bridger_dual"
+
+################# Bridger configs #################
+bridger_task_name: "debug"
+prior_model_type: "dp"
+bridger_seed: 1
+bridger_log_freq: 15
+bridger_save_freq: 30
+bridger_diffuse_step: 15
+bridger_pretrain: False
+bridger_use_gpu: True
+bridger_gpu: 0
+
+use_bridger_encoders: True
+freeze_encoders: False
+
+sde_type: 'vs'
+
+bridger_train_params:
+  {
+    "batch_size": 32,
+    "num_itr": 300,
+    "lr": 5e-6,
+    "lr_gamma": 0.995,
+    "lr_step": 300,
+    "l2_norm": 0.0,
+    "ema": 0.8,
+    "load": False
+  }
+
+bridger_logger_params:
+  {
+    "log_writer": "tensorboard",
+    "wandb_api_key": null,
+    "wandb_user": null
+  }
+
+bridger_diffuse_params:
+  {
+    "net_type": "unet1D_si",
+    "interpolant_type": "power3",
+    "gamma_type": "(2t(t-1))^0.5",
+    "epsilon_type": "1-t",
+    "beta_max": 0.03,
+    "t0": 1e-4,
+    "T": 1,
+    "clip_denoise": true
+  }
+
+################# Shared configs #################
+
+train_id: 0
+
+joint_positions_sequence: ["joint_positions_1", "joint_positions_2", "joint_positions_3", "joint_positions_4"]
+
+ee_poses_sequence: ["ee_pose_1", "ee_pose_2"]
+
+ee_wrenches_sequence: ["ee_wrench_1", "ee_wrench_2"]
+
+cameras_sequence: ["camera_1", "camera_2", "camera_3", "camera_4"]
+
+point_clouds_sequence: ["point_cloud_1"]
+
+topic_keys: {
+  "/left_arm/camera_1/camera/image_raw/compressed": "camera_1",
+  "/right_arm/camera_1/camera/image_raw/compressed": "camera_2",
+  "/gemini_336l_2/color/image_raw/compressed": "camera_3",
+  "/gemini_336l_2/depth/image_raw/compressedDepth": "camera_4",
+  "/left_arm/control_interface/joint_states": "joint_positions_1",
+  "/left_arm/franka_gripper_interface/state": "joint_positions_2",
+  "/right_arm/control_interface/joint_states": "joint_positions_3",
+  "/right_arm/franka_gripper_interface/state": "joint_positions_4",
+  "/left_arm/control_interface/pose": "ee_pose_1",
+  "/right_arm/control_interface/pose": "ee_pose_2",
+  "/left_arm/control_interface/external_wrench": "ee_wrench_1",
+  "/right_arm/control_interface/external_wrench": "ee_wrench_2",
+  "/gemini_336l_2/depth/points": "point_cloud_1",
+}
+
+image_input_width: 320
+image_input_height: 240
+
+# The robot is controlled with joint position commands where the 17 dim command is:
+# [l_arm_j1, ... l_arm_j7, l_gripper_j1, r_arm_j1, ... r_arm_j7, r_gripper_j1, task_completeness_indicator]
+action_dim: 17
+
+action_max: [
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+  1.0,
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+  1.0,
+  1.0
+]
+action_min: [
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+  0.0,
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+  0.0,
+  -1.0
+]
+
+################# Convert ROS Bag #################
+
+high_freq_topics: {
+  "/left_arm/camera_1/camera/image_raw/compressed": ["CompressedImage", "camera_1"],
+  "/right_arm/camera_1/camera/image_raw/compressed": ["CompressedImage", "camera_2"],
+  "/gemini_336l_2/color/image_raw/compressed": ["CompressedImage", "camera_3"],
+  "/gemini_336l_2/depth/image_raw/compressedDepth": ["CompressedDepthImage", "camera_4"],
+  "/left_arm/control_interface/joint_states": ["JointState", "joint_positions_1"],
+  "/right_arm/control_interface/joint_states": ["JointState", "joint_positions_3"],
+  "/left_arm/control_interface/pose": ["PoseStamped", "ee_pose_1"],
+  "/right_arm/control_interface/pose": ["PoseStamped", "ee_pose_2"],
+  "/left_arm/control_interface/external_wrench": ["WrenchStamped", "ee_wrench_1"],
+  "/right_arm/control_interface/external_wrench": ["WrenchStamped", "ee_wrench_2"],
+  "/gemini_336l_2/depth/points": ["point_cloud_1"],
+}
+
+low_freq_topics: {
+  "/left_arm/franka_gripper_interface/state": ["Bool", "joint_positions_2"],
+  "/right_arm/franka_gripper_interface/state": ["Bool", "joint_positions_4"],
+}
+
+key_frame_topic: "/key_frame"
+
+##################### Inference #####################
+# Action to be executed when the model considered the task has been finished
+reset_action: [
+  0, -0.7854, 0, -2.3562, 0, 1.5708, 0.7854, 0.04,
+  0, -0.7854, 0, -2.3562, 0, 1.5708, 0.7854, 0.04,
+]
+gripper_state_threshold: 0.5
+
+
+image_topics: {
+  "/left_arm/camera_1/camera/image_raw/compressed": "CompressedImage",
+  "/right_arm/camera_1/camera/image_raw/compressed": "CompressedImage",
+  "/gemini_336l_2/color/image_raw/compressed": "CompressedImage",
+  "/gemini_336l_2/depth/image_raw/compressedDepth": "CompressedDepthImage",
+}
+
+ee_pose_topics: {
+  "/left_arm/control_interface/pose": "PoseStamped",
+  "/right_arm/control_interface/pose": "PoseStamped",
+}
+
+ee_wrench_topics: {
+  "/left_arm/control_interface/external_wrench": "WrenchStamped",
+  "/right_arm/control_interface/external_wrench": "WrenchStamped",
+}
+
+joint_state_topics: {
+  "/left_arm/control_interface/joint_states": "JointState",
+  "/left_arm/franka_gripper_interface/state": "Bool",
+  "/right_arm/control_interface/joint_states": "JointState",
+  "/right_arm/franka_gripper_interface/state": "Bool",
+}
+
+point_cloud_topics: {
+  "/gemini_336l_2/depth/points": "PointCloud2",
+}
+
+############### Configs for Debugging ###############
+debug: False
+show_image: False

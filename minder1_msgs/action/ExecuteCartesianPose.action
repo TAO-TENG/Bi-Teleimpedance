@@ -1,0 +1,42 @@
+# Execute the goal pose for the planning group
+
+# Requests
+# group_name [opt]: The group providing the reference frame
+# ref_frame [opt]: Reference frame name. If given, this will override the reference frame declared by group_name.
+# ee_frame [opt]: End-effector frame name. If given, this will override the end-effector frame declared by group_name.
+# goal_type [opt]: BASE_ABS (0): Default. The goal pose is wrt ref_frame.
+#                  BASE_REL (1): The goal pose is wrt the ref_frame transferred to ee_frame's origin.
+#                  EEF (2): The goal pose is wrt the ee_frame.
+# goal_pose: Goal pose of the ee_frame.
+# translation_tolerance [opt]: Total tolerance for considering the goal has been reached regarding translation.
+#                              If not given, the default DEFAULT_T_TOL (m) will be used.
+# rotation_tolerance [opt]: Tolerance for considering the goal has been reached regarding rotation included angle.
+#                           If not given, the default DEFAULT_R_TOL (rad) will be used.
+# duration: Time in seconds that the goal pose should be reached.
+# constraint [opt]: If 'r', 'p', or 'y' is given, the eef_frame will not rotate along its x-, y-, or z-axis during
+#                   reaching to the goal. You can combine them like 'rp', 'ry', 'py', and 'rpy'. Default ''.
+
+uint8 BASE_ABS=0
+uint8 BASE_REL=1
+uint8 EEF=2
+float64 DEFAULT_T_TOL=0.01
+float64 DEFAULT_R_TOL=0.1
+
+string group_name
+string ref_frame
+string ee_frame
+
+uint8 goal_type
+geometry_msgs/Pose goal_pose
+
+float64 translation_tolerance
+float64 rotation_tolerance
+float64 duration
+string constraint
+---
+uint8 SUCCEEDED=0
+uint8 FAILED=1
+uint8 result_status
+string result_msg
+---
+geometry_msgs/Pose current_pose

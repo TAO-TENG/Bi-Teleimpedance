@@ -1,0 +1,18 @@
+{
+    "task_name": "Sub-Task: Add Water", 
+    "expected_duration": 25, 
+    "step_details": [
+        {
+            "step_id": 0, 
+            "step_type": "sleep", 
+            "sleep_time": 3.1,
+            "description": "test_sleep_3.1"
+        },
+        {
+            "step_id": 1, 
+            "step_type": "sleep", 
+            "sleep_time": 3.2,
+            "description": "test_sleep_3.2"
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+string task_name
+std_msgs/Header header
+float64 cartesian_dynamic_energy
+float64 cartesian_elastic_potential_energy
+float64 admittance_dynamic_energy
+float64 admittance_elastic_potential_energy

@@ -1,0 +1,200 @@
+################# Shared configs #################
+
+joint_positions_sequence: ["joint_positions_1", "joint_positions_2", "joint_positions_3", "joint_positions_4"]
+
+ee_poses_sequence: ["ee_pose_1", "ee_pose_2"]
+
+ee_wrenches_sequence: ["ee_wrench_1", "ee_wrench_2"]
+
+cameras_sequence: ["camera_1", "camera_2", "camera_3", "camera_4", "camera_5"]
+
+topic_keys: {
+  "/left_arm/camera_1/camera/image_raw/compressed": "camera_1",
+  "/right_arm/camera_1/camera/image_raw/compressed": "camera_2",
+  "/gemini_336l_1/color/image_raw/compressed": "camera_3",
+  "/gemini_336l_2/color/image_raw/compressed": "camera_4",
+  "/gemini_336l_2/depth/image_raw/compressedDepth": "camera_5",
+  "/left_arm/control_interface/joint_states": "joint_positions_1",
+  "/left_arm/franka_gripper_interface/state": "joint_positions_2",
+  "/right_arm/control_interface/joint_states": "joint_positions_3",
+  "/right_arm/franka_gripper_interface/state": "joint_positions_4",
+  "/left_arm/control_interface/pose": "ee_pose_1",
+  "/right_arm/control_interface/pose": "ee_pose_2",
+  "/left_arm/control_interface/external_wrench": "ee_wrench_1",
+  "/right_arm/control_interface/external_wrench": "ee_wrench_2",
+}
+
+image_input_width: 320
+image_input_height: 180
+
+model_dir_name: "dp_model_"
+
+# The robot is controlled with joint position commands where the 17 dim command is:
+# [l_arm_j1, ... l_arm_j7, l_gripper_j1, r_arm_j1, ... r_arm_j7, r_gripper_j1, task_completeness_indicator]
+action_dim: 17
+
+action_max: [
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+  1.0,
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+  1.0,
+  1.0
+]
+action_min: [
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+  0.0,
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+  0.0,
+  -1.0
+]
+
+################# Convert ROS Bag #################
+
+high_freq_topics: {
+  "/left_arm/camera_1/camera/image_raw/compressed": ["CompressedImage", "camera_1"],
+  "/right_arm/camera_1/camera/image_raw/compressed": ["CompressedImage", "camera_2"],
+  "/gemini_336l_1/color/image_raw/compressed": ["CompressedImage", "camera_3"],
+  "/gemini_336l_2/color/image_raw/compressed": ["CompressedImage", "camera_4"],
+  "/gemini_336l_2/depth/image_raw/compressedDepth": ["CompressedDepthImage", "camera_5"],
+  "/left_arm/control_interface/joint_states": ["JointState", "joint_positions_1"],
+  "/right_arm/control_interface/joint_states": ["JointState", "joint_positions_3"],
+  "/left_arm/control_interface/pose": ["PoseStamped", "ee_pose_1"],
+  "/right_arm/control_interface/pose": ["PoseStamped", "ee_pose_2"],
+  "/left_arm/control_interface/external_wrench": ["WrenchStamped", "ee_wrench_1"],
+  "/right_arm/control_interface/external_wrench": ["WrenchStamped", "ee_wrench_2"],
+}
+
+low_freq_topics: {
+  "/left_arm/franka_gripper_interface/state": ["Bool", "joint_positions_2"],
+  "/right_arm/franka_gripper_interface/state": ["Bool", "joint_positions_4"],
+}
+
+key_frame_topic: "/key_frame"
+
+###################### Training ######################
+
+# Training related params
+batch_size: 32
+obs_horizon: 1
+action_horizon: 16
+predict_horizon: 16
+epochs: 300
+weight_decay: 1e-5
+
+use_gpu: True
+gpu_id: 0
+
+save_freq: 20
+eval_freq: 10
+
+# Diffusion related params
+use_ddim: True
+num_diffusion_iters: 100
+num_inference_iters: 10
+#### Image related configs ####
+
+image_output_size: 64
+image_dropout_rate: 0.1
+
+depth_limit: 1100
+
+#### Joint position configs ####
+
+joint_position_input_size: 16
+joint_position_output_size: 128
+joint_position_dropout_rate: 0.0
+
+# The 16 values are: [l_arm_j1~j7, l_gripper_j, r_arm_j1~j7, r_gripper_j]
+joint_positions_max: [
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+  1.0,
+  2.7, 1.7, 2.9, -0.15, 2.8, 4.5, 3.0,
+  1.0,
+]
+joint_positions_min: [
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+  0.0,
+  -2.7, -1.7, -2.9, -3.0, -2.8, 0.54, -3.0,
+  0.0,
+]
+
+#### End-effector pose configs ####
+ee_poses_dropout_rate: 0.0
+ee_poses_input_size: 14
+ee_poses_output_size: 64
+
+# The 14 values are: [l_arm_x, y, z, qx, qy, qz, qw, r_arm_x, y, z, qx, qy, qz, qw]
+# The real part w is standardized before normalization, so it is in the range [0, 1]
+ee_poses_max: [
+  0.8, 0.6, 0.9, 1.0, 1.0, 1.0, 1.0,
+  0.8, 0.6, 0.9, 1.0, 1.0, 1.0, 1.0,
+]
+ee_poses_min: [
+  0.0, -0.6, 0.0, -1.0, -1.0, -1.0, 0.0,
+  0.0, -0.6, 0.0, -1.0, -1.0, -1.0, 0.0,
+]
+
+#### Wrench related configs ####
+ee_wrenches_input_size: 12
+ee_wrenches_output_size: 32
+ee_wrenches_dropout_rate: 0.0
+
+# The 12 values are: [l_fx, fy, fz, tx, ty, tz, r_fx, fy, fz, tx, ty, tz]
+# FT sensor: SRI M4313M2B
+ee_wrenches_max: [
+  30, 30, 30, 8, 8, 8, 30, 30, 30, 8, 8, 8,
+]
+ee_wrenches_min: [
+  -30, -30, -30, -8, -8, -8, -30, -30, -30, -8, -8, -8,
+]
+
+data_work_dir: '~/openmind_dataset/collect_data'
+train_work_dir: "~/openmind_train"
+
+data_skip_frames: 2
+
+#### WanDB I/O ####
+use_wandb: True
+wandb_project_name: 'openmind'
+
+
+##################### Inference #####################
+
+image_topics: {
+  "/left_arm/camera_1/camera/image_raw/compressed": "CompressedImage",
+  "/right_arm/camera_1/camera/image_raw/compressed": "CompressedImage",
+  "/gemini_336l_1/color/image_raw/compressed": "CompressedImage",
+  "/gemini_336l_2/color/image_raw/compressed": "CompressedImage",
+  "/gemini_336l_2/depth/image_raw/compressedDepth": "CompressedDepthImage",
+}
+
+ee_pose_topics: {
+  "/left_arm/control_interface/pose": "PoseStamped",
+  "/right_arm/control_interface/pose": "PoseStamped",
+}
+
+ee_wrench_topics: {
+  "/left_arm/control_interface/external_wrench": "WrenchStamped",
+  "/right_arm/control_interface/external_wrench": "WrenchStamped",
+}
+
+joint_state_topics: {
+  "/left_arm/control_interface/joint_states": "JointState",
+  "/left_arm/franka_gripper_interface/state": "Bool",
+  "/right_arm/control_interface/joint_states": "JointState",
+  "/right_arm/franka_gripper_interface/state": "Bool",
+}
+
+# Action to be executed when the model considered the task has been finished
+reset_action: [
+  0, -0.7854, 0, -2.3562, 0, 1.5708, 0.7854, 0.04,
+  0, -0.7854, 0, -2.3562, 0, 1.5708, 0.7854, 0.04,
+]
+
+q_delta_limit: 10  # rad
+
+gripper_state_threshold: 0.5
+
+############### Configs for Debugging ###############
+debug: False
+show_image: False

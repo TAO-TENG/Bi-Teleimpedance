@@ -1,0 +1,21 @@
+# Execute a series of joint waypoints recorded in joint level trajectory
+
+# Requests
+# tolerance [opt]: Tolerance for considering the goal has been reached, default 0.01 m/rad
+# allow_optimization [opt]: If true, will try to optimize the trajectory and the execution time may be changed
+#                           (either increase or decrease). Default false.
+# visualize_only [opt]: If true, the trajectory will only be displayed in RViz but not get executed. Default false.
+
+float64 DEFAULT_TOL=0.01
+
+trajectory_msgs/JointTrajectory trajectory
+float64 tolerance
+bool allow_optimization
+bool visualize_only
+---
+uint8 SUCCEEDED=0
+uint8 FAILED=1
+uint8 result_status
+string result_msg
+---
+float64[] current_positions

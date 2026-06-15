@@ -1,0 +1,10 @@
+# Set joint stiffness
+uint8 NORMAL=0
+uint8 HARD=1
+uint8 SOFT=2
+uint8 mode
+---
+uint8 SUCCEEDED=0
+uint8 FAILED=1
+uint8 result_status
+string result_msg

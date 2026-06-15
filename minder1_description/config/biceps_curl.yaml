@@ -1,0 +1,15 @@
+/**:
+  ros__parameters:
+      # 变阻抗控制器配置
+    # Biceps Curl Experiment Configuration
+
+    motion:
+      target_velocity: 0.25    # m/s
+      total_laps: 3
+      transition_time: 0.5        # s
+      position_threshold: 0.01    # m
+      bais_force: 0.0
+
+    recording:
+      min_duration: 1.0           # s
+      min_points: 1000

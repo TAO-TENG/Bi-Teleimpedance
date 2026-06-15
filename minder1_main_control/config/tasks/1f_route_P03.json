@@ -1,0 +1,1038 @@
+{
+    "expected_task_name": "1/F - Without Room Entries", 
+    "expected_map": "1f_lift", 
+    "expected_duration": 25, 
+    "task_category": "Path", 
+    "route_details": [
+        {
+            "sequence_id": 0, 
+            "type": "sleep", 
+            "sleep_time": 2
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 1, 
+            "orientation_w": 0.427, 
+            "position_x": 5.221, 
+            "position_y": -1.675, 
+            "orientation_z": 0.904, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "1f_homepoint"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 2, 
+            "orientation_w": 0.9275913006337284, 
+            "position_x": 8.246105933327918, 
+            "position_y": 2.2264359410656294, 
+            "orientation_z": -0.3735965457396897, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "elevator_lobby_next_to_toilet"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 3, 
+            "orientation_w": 0.9199971314144619, 
+            "position_x": 11.50330240847176, 
+            "position_y": -0.9727401754047373, 
+            "orientation_z": -0.39192509257402913, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "west_lobby_entrance"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 4, 
+            "orientation_w": 0.9516727095663431, 
+            "position_x": 17.887603250747162, 
+            "position_y": -1.1744055066837895, 
+            "orientation_z": 0.3071140730521068, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "west_lobby_cargo_elevator_corridor_entrance_1"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 5, 
+            "orientation_w": 0.9999823781336795, 
+            "position_x": 22.423434780037073, 
+            "position_y": 1.5912932552804904, 
+            "orientation_z": 0.005936617059461859, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "west_lobby_cargo_elevator_corridor_entrance_2"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 6, 
+            "orientation_w": 0.9991718788188992, 
+            "position_x": 27.635119814809883, 
+            "position_y": 1.876369975774655, 
+            "orientation_z": -0.04068853127738714, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_1011_inno_space_door_entrance"
+        }, 
+        {
+            "sequence_id": 7, 
+            "type": "rotate_auto", 
+            "target_angle": 0
+        }, 
+        {
+            "sequence_id": 8, 
+            "type": "rotate_clockwise", 
+            "target_angle": -180
+        }, 
+        {
+            "sequence_id": 9, 
+            "type": "rotate_clockwise", 
+            "target_angle": 0
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 10, 
+            "orientation_w": 0.9995730218247367, 
+            "position_x": 29.206756850474473, 
+            "position_y": 1.8835967918931273, 
+            "orientation_z": 0.029219412043442524, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_1029_1030_door_entrance"
+        }, 
+        {
+            "sequence_id": 11, 
+            "type": "rotate_auto", 
+            "target_angle": 0
+        }, 
+        {
+            "sequence_id": 12, 
+            "type": "rotate_clockwise", 
+            "target_angle": -180
+        }, 
+        {
+            "sequence_id": 13, 
+            "type": "rotate_clockwise", 
+            "target_angle": 0
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 14, 
+            "orientation_w": 0.999999788542631, 
+            "position_x": 38.36089654488146, 
+            "position_y": 1.936468387728363, 
+            "orientation_z": 0.0006503189166154332, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "west_cargo_elevator_door"
+        }, 
+        {
+            "sequence_id": 15, 
+            "type": "rotate_auto", 
+            "target_angle": 0
+        }, 
+        {
+            "sequence_id": 16, 
+            "type": "rotate_clockwise", 
+            "target_angle": -180
+        }, 
+        {
+            "sequence_id": 17, 
+            "type": "rotate_clockwise", 
+            "target_angle": 0
+        }, 
+        {
+            "sequence_id": 18, 
+            "type": "rotate_clockwise", 
+            "target_angle": -180
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 19, 
+            "orientation_w": -0.010089606744986048, 
+            "position_x": 27.014681253605417, 
+            "position_y": 1.9854655302877315, 
+            "orientation_z": 0.9999490986223907, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "west_lobby_cargo_elevator_corridor_entrance_3"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 20, 
+            "orientation_w": -0.22750518541622977, 
+            "position_x": 22.49377556308342, 
+            "position_y": 1.5425504699670118, 
+            "orientation_z": 0.9737768690047669, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "west_lobby_cargo_elevator_corridor_entrance_4"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 21, 
+            "orientation_w": -0.3708372755510452, 
+            "position_x": 18.649031405831355, 
+            "position_y": -2.2837832564574216, 
+            "orientation_z": 0.9286978599425533, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "west_lobby_outside_room_1011"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 22, 
+            "orientation_w": 0.9107805885807856, 
+            "position_x": 12.994954979000243, 
+            "position_y": -8.733234548567848, 
+            "orientation_z": -0.41289068706430965, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_1008_door1_entrance"
+        }, 
+        {
+            "sequence_id": 23, 
+            "type": "rotate_auto", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 24, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 25, 
+            "type": "rotate_clockwise", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 26, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 27, 
+            "orientation_w": 0.9030112307890394, 
+            "position_x": 3.793322077892512, 
+            "position_y": -17.703938230635295, 
+            "orientation_z": -0.4296169422507266, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_1008_door2_entrance"
+        }, 
+        {
+            "sequence_id": 28, 
+            "type": "rotate_auto", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 29, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 30, 
+            "type": "rotate_clockwise", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 31, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 32, 
+            "orientation_w": -0.3751405310085569, 
+            "position_x": -1.9561370402959648, 
+            "position_y": -21.591571793015017, 
+            "orientation_z": 0.9269679508993922, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_107_door_entrance"
+        }, 
+        {
+            "sequence_id": 33, 
+            "type": "rotate_auto", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 34, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 35, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 36, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 37, 
+            "orientation_w": -0.3613802011406982, 
+            "position_x": -5.2777946063382135, 
+            "position_y": -18.47552977095381, 
+            "orientation_z": 0.9324185488414033, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_106_door_entrance"
+        }, 
+        {
+            "sequence_id": 38, 
+            "type": "rotate_auto", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 39, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 40, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 41, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 42, 
+            "orientation_w": -0.362921684373968, 
+            "position_x": -7.279971904268086, 
+            "position_y": -17.89135137618896, 
+            "orientation_z": 0.9318196451090532, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "theatre2_door1_entrance"
+        }, 
+        {
+            "sequence_id": 43, 
+            "type": "rotate_auto", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 44, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 45, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 46, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 47, 
+            "orientation_w": 0.9393139364840594, 
+            "position_x": -7.395808458457636, 
+            "position_y": -15.764517592521013, 
+            "orientation_z": 0.34305878319439737, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_103_door_entrance"
+        }, 
+        {
+            "sequence_id": 48, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 49, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 50, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 51, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 52, 
+            "orientation_w": 0.9338330944729534, 
+            "position_x": -13.507480999126212, 
+            "position_y": -9.571222340497041, 
+            "orientation_z": 0.3577090321295622, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_102_door_entrance"
+        }, 
+        {
+            "sequence_id": 53, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 54, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 55, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 56, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 57, 
+            "orientation_w": 0.9350220445093005, 
+            "position_x": -14.331431493707928, 
+            "position_y": -8.631383037437809, 
+            "orientation_z": 0.3545895885127588, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_101_door_entrance"
+        }, 
+        {
+            "sequence_id": 58, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 59, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 60, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 61, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 62, 
+            "orientation_w": -0.38119989663158366, 
+            "position_x": -18.37712968918685, 
+            "position_y": -6.341857354092295, 
+            "orientation_z": 0.9244926385905244, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "theatre2_door2_entrance"
+        }, 
+        {
+            "sequence_id": 63, 
+            "type": "rotate_auto", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 64, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 65, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 66, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 67, 
+            "orientation_w": 0.44101833994222017, 
+            "position_x": -16.31997056389917, 
+            "position_y": -1.4503463158021046, 
+            "orientation_z": 0.8974980912707327, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "east_lobby_vending_machines"
+        }, 
+        {
+            "sequence_id": 68, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 69, 
+            "type": "rotate_clockwise", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 70, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 71, 
+            "orientation_w": 0.02121129647529568, 
+            "position_x": -20.149909332879744, 
+            "position_y": 2.6875384288717945, 
+            "orientation_z": 0.9997750151418253, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "east_lobby_classroom_corridor_entrance"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 72, 
+            "orientation_w": 0.7204314393053142, 
+            "position_x": -22.02978082132271, 
+            "position_y": 3.000160834180275, 
+            "orientation_z": 0.6935261647987575, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_124_door_entrance"
+        }, 
+        {
+            "sequence_id": 73, 
+            "type": "rotate_auto", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 74, 
+            "type": "rotate_clockwise", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 75, 
+            "type": "rotate_clockwise", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 76, 
+            "type": "rotate_auto", 
+            "target_angle": -180
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 77, 
+            "orientation_w": 0.6917664954725903, 
+            "position_x": -29.024522418007663, 
+            "position_y": 2.4062195415669554, 
+            "orientation_z": -0.7221212611061737, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_121_door_entrance"
+        }, 
+        {
+            "sequence_id": 78, 
+            "type": "rotate_auto", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 79, 
+            "type": "rotate_clockwise", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 80, 
+            "type": "rotate_clockwise", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 81, 
+            "type": "rotate_auto", 
+            "target_angle": -180
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 82, 
+            "orientation_w": 0.6964455774714984, 
+            "position_x": -30.300250187757783, 
+            "position_y": 2.4729264200864476, 
+            "orientation_z": -0.7176096136621856, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_122_door_entrance"
+        }, 
+        {
+            "sequence_id": 83, 
+            "type": "rotate_auto", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 84, 
+            "type": "rotate_clockwise", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 85, 
+            "type": "rotate_clockwise", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 86, 
+            "type": "rotate_auto", 
+            "target_angle": -180
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 87, 
+            "orientation_w": 0.7325594803254168, 
+            "position_x": -34.184996812051004, 
+            "position_y": 3.130146073160142, 
+            "orientation_z": 0.6807030246629989, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_125_door_entrance"
+        }, 
+        {
+            "sequence_id": 88, 
+            "type": "rotate_auto", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 89, 
+            "type": "rotate_clockwise", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 90, 
+            "type": "rotate_clockwise", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 91, 
+            "type": "rotate_auto", 
+            "target_angle": -180
+        },
+        {
+            "map": "1f_lift", 
+            "sequence_id": 92, 
+            "orientation_w": 0.7151040766024418, 
+            "position_x": -35.36611229109622, 
+            "position_y": 3.207114007019652, 
+            "orientation_z": 0.6990179966399785, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_126_door1_entrance"
+        }, 
+        {
+            "sequence_id": 93, 
+            "type": "rotate_auto", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 94, 
+            "type": "rotate_clockwise", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 95, 
+            "type": "rotate_clockwise", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 96, 
+            "type": "rotate_auto", 
+            "target_angle": -180
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 97, 
+            "orientation_w": 0.6989347052382616, 
+            "position_x": -36.461696576874104, 
+            "position_y": 2.6067179293341876, 
+            "orientation_z": -0.7151854849012977, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_123_door_entrance"
+        }, 
+        {
+            "sequence_id": 98, 
+            "type": "rotate_auto", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 99, 
+            "type": "rotate_clockwise", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 100, 
+            "type": "rotate_clockwise", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 101, 
+            "type": "rotate_auto", 
+            "target_angle": -180
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 102, 
+            "orientation_w": 0.7183047607287358, 
+            "position_x": -40.30506101137906, 
+            "position_y": 3.1821884845411543, 
+            "orientation_z": 0.695728589835457, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_126_door2_entrance"
+        }, 
+        {
+            "sequence_id": 103, 
+            "type": "rotate_auto", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 104, 
+            "type": "rotate_clockwise", 
+            "target_angle": -90
+        }, 
+        {
+            "sequence_id": 105, 
+            "type": "rotate_clockwise", 
+            "target_angle": 90
+        }, 
+        {
+            "sequence_id": 106, 
+            "type": "rotate_clockwise", 
+            "target_angle": 0
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 107, 
+            "orientation_w": 0.9997695006465374, 
+            "position_x": -30.366726108668367, 
+            "position_y": 2.8306541480974237, 
+            "orientation_z": -0.02146964314965138, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "classroom_corridor_1"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 108, 
+            "orientation_w": 0.9380144221346544, 
+            "position_x": -20.234388828203052, 
+            "position_y": 2.8269873550364446, 
+            "orientation_z": 0.3465962259854981, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "classroom_corridor_2"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 109, 
+            "orientation_w": 0.39677057014620265, 
+            "position_x": -16.338747538263522, 
+            "position_y": 6.08319152644174, 
+            "orientation_z": 0.9179178147665821, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "theatre1_door1_entrance"
+        }, 
+        {
+            "sequence_id": 110, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 111, 
+            "type": "rotate_clockwise", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 112, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 113, 
+            "type": "rotate_clockwise", 
+            "target_angle": -45
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 114, 
+            "orientation_w": 0.925874760623, 
+            "position_x": -15.2784290485, 
+            "position_y": 5.16298722788, 
+            "orientation_z": 0.377830554139, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "east_lobby_1"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 115, 
+            "orientation_w": 0.402647863812, 
+            "position_x": -9.47801735558, 
+            "position_y": 10.7948504148, 
+            "orientation_z": 0.915354957253, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "east_lobby_2"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 116, 
+            "orientation_w": 0.392639434392462, 
+            "position_x": -10.546019903384828, 
+            "position_y": 11.91844121510018, 
+            "orientation_z": 0.9196924891288215, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "theatre1_door2_entrance"
+        }, 
+        {
+            "sequence_id": 117, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 118, 
+            "type": "rotate_clockwise", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 119, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 120, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 121, 
+            "orientation_w": 0.3600423450803556, 
+            "position_x": -7.547452308417452, 
+            "position_y": 16.218521350353367, 
+            "orientation_z": 0.9329359622980765, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "1f_reception_1"
+        }, 
+        {
+            "sequence_id": 122, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 123, 
+            "type": "rotate_clockwise", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 124, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 125, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 126, 
+            "orientation_w": 0.403886731158, 
+            "position_x": -4.430339034, 
+            "position_y": 18.7529362779, 
+            "orientation_z": 0.914809001046, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "1f_reception_2"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 127, 
+            "orientation_w": -0.3914023321048081, 
+            "position_x": -7.018546998640483, 
+            "position_y": 20.65407668167102, 
+            "orientation_z": 0.9202196555295465, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "1f_reception_2"
+        }, 
+        {
+            "sequence_id": 128, 
+            "type": "rotate_auto", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 129, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 130, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 131, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 132, 
+            "orientation_w": 0.37316078175660383, 
+            "position_x": -5.217834032788273, 
+            "position_y": 22.692326404180882, 
+            "orientation_z": 0.9277666899381548, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_120_door_entrance"
+        }, 
+        {
+            "sequence_id": 133, 
+            "type": "rotate_auto", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 134, 
+            "type": "rotate_clockwise", 
+            "target_angle": -45
+        }, 
+        {
+            "sequence_id": 135, 
+            "type": "rotate_clockwise", 
+            "target_angle": 135
+        }, 
+        {
+            "sequence_id": 136, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 137, 
+            "orientation_w": 0.914466517372394, 
+            "position_x": -3.790956739771241, 
+            "position_y": 24.29074910634615, 
+            "orientation_z": 0.40466157292829885, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_119_door1_entrance"
+        }, 
+        {
+            "sequence_id": 138, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 139, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 140, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 141, 
+            "type": "rotate_auto", 
+            "target_angle": -45
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 142, 
+            "orientation_w": 0.9146127866391239, 
+            "position_x": 0.7108869291887787, 
+            "position_y": 19.88067207760441, 
+            "orientation_z": 0.4043308676272642, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "room_119_door2_entrance"
+        }, 
+        {
+            "sequence_id": 143, 
+            "type": "rotate_auto", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 144, 
+            "type": "rotate_clockwise", 
+            "target_angle": -135
+        }, 
+        {
+            "sequence_id": 145, 
+            "type": "rotate_clockwise", 
+            "target_angle": 45
+        }, 
+        {
+            "sequence_id": 146, 
+            "type": "rotate_auto", 
+            "target_angle": -45
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 147, 
+            "orientation_w": -0.35082854743395636, 
+            "position_x": 1.9451496335227167, 
+            "position_y": 18.27232739842082, 
+            "orientation_z": 0.936439709914835, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "1f_reception_3"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 148, 
+            "orientation_w": 0.9238427514272851, 
+            "position_x": -4.387369334676679, 
+            "position_y": 11.87626318213734, 
+            "orientation_z": -0.38277221768992536, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "1f_reception_4"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 149, 
+            "orientation_w": 0.8792113685251789, 
+            "position_x": 0.8717446663355917, 
+            "position_y": 6.626598283589379, 
+            "orientation_z": -0.47643191481688335, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "1f_stairs"
+        }, 
+        {
+            "map": "1f_lift", 
+            "sequence_id": 150, 
+            "orientation_w": 0.427, 
+            "position_x": 5.221, 
+            "position_y": -1.675, 
+            "orientation_z": 0.904, 
+            "type": "move_to_checkpoint", 
+            "stop_type": "stop_on", 
+            "description": "1f_homepoint"
+        }, 
+        {
+            "sequence_id": 151, 
+            "type": "sleep", 
+            "sleep_time": 2
+        }
+    ]
+}

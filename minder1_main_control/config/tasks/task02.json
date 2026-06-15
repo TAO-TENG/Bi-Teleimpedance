@@ -1,0 +1,36 @@
+{
+    "task_name": "Sub-Task: Add Water", 
+    "expected_duration": 25, 
+    "step_details": [
+        {
+            "step_id": 0, 
+            "step_type": "sleep", 
+            "sleep_time": 2,
+            "description": "initial_sleep"
+        },
+        {
+            "step_id": 1, 
+            "step_type": "move_paired_arms", 
+            "model_dir": "/home/jf/ros2_sota/src/minder1_policy_learning/config/models/task01.xyz", 
+            "rosbag_dir": "arm_action_01", 
+            "description": "open_lid_1"
+        }, 
+        {
+            "step_id": 2, 
+            "step_type": "sleep", 
+            "sleep_time": 2,
+            "description": "final_sleep"
+        }
+    ]
+}
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 编辑器配置
+.vscode/
+.idea/
+
+# C++ 编译中间文件 (以防万一)
+*.o
+*.so
+*.a
+tg_tele/

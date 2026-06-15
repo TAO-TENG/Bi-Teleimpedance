@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="minder1">
+
+  <xacro:include filename="$(find minder1_description)/robots/minder1/minder1_tilted_platform.xacro"/>
+
+  <xacro:include filename="$(find minder1_description)/robots/common/franka_robot.xacro"/>
+
+  <!-- Name for this robot -->
+  <xacro:arg name="robot_name" default="minder1"/>
+
+  <!-- Which end-effector would be mounted at the flange? -->
+  <xacro:arg name="ee_id" default="franka_umi"/>
+
+  <!-- Does the robot mounted with the wrench sensor? -->
+  <xacro:arg name="has_wrench_sensor" default="false"/>
+
+  <!-- Does the robot use a 90 deg adapter? -->
+  <xacro:arg name="right_angle_adapter" default="false"/>
+
+  <xacro:minder1_tilted_platform/>
+
+  <xacro:franka_robot arm_id="left_arm"
+                      parent="Torso_Link"
+                      xyz="0.02713 0.07009 0.5"
+                      rpy="-1.3685242 0.91321796 -0.61683434"
+                      joint_limits="${xacro.load_yaml('$(find minder1_description)/robots/fr3/joint_limits.yaml')}"
+                      inertials="${xacro.load_yaml('$(find minder1_description)/robots/fr3/inertials.yaml')}"
+                      kinematics="${xacro.load_yaml('$(find minder1_description)/robots/fr3/kinematics.yaml')}"
+                      dynamics="${xacro.load_yaml('$(find minder1_description)/robots/fr3/dynamics.yaml')}"
+                      ee_id="$(arg ee_id)"
+                      has_wrench_sensor="$(arg has_wrench_sensor)"
+                      right_angle_adapter="$(arg right_angle_adapter)"
+  >
+  </xacro:franka_robot>
+
+</robot>

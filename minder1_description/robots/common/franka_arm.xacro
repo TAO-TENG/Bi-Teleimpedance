@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fer">
+
+  <xacro:include filename="$(find minder1_description)/robots/common/utils.xacro"/>
+
+  <!-- safety_distance: Minimum safety distance in [m] by which the collision volumes are expanded and which is enforced during robot motions -->
+  <!-- arm_id: Namespace of the robot arm. Serves to differentiate between arms in case of multiple instances. -->
+  <!-- joint_limits: description of the joint limits that comes from a YAML file. Example definition: ${xacro.load_yaml('$(find minder1_description)/robots/fr3/joint_limits.yaml')} -->
+  <!-- kinematics: description of the kinematics that comes from a YAML file. Example definition: ${xacro.load_yaml('$(find minder1_description)/robots/fr3/kinematics.yaml')} -->
+  <!-- inertials: description of the inertials that comes from a YAML file. Example definition: ${xacro.load_yaml('$(find minder1_description)/robots/fr3/inertials.yaml')} -->
+  <!-- dynamics: description of the dynamics that comes from a YAML file. Example definition: ${xacro.load_yaml('$(find minder1_description)/robots/fr3/dynamics.yaml')} -->
+
+  <xacro:macro name="franka_arm"
+               params="arm_id
+                       description_pkg:='minder1_description'
+                       connected_to:='base'
+                       xyz:='0 0 0'
+                       rpy:='0 0 0'
+                       has_wrench_sensor:='false'
+                       right_angle_adapter:='true'
+                       joint_limits
+                       inertials
+                       kinematics
+                       dynamics">
+
+    <xacro:unless value="${not connected_to}">
+      <joint name="${connected_to}_${arm_id}_joint" type="fixed">
+        <parent link="${connected_to}"/>
+        <child link="${arm_id}_link0"/>
+        <origin rpy="${rpy}" xyz="${xyz}"/>
+      </joint>
+    </xacro:unless>
+
+    <xacro:franka_link name="link0"/>
+
+    <xacro:franka_link name="link1"/>
+
+    <joint name="${arm_id}_joint1" type="revolute">
+      <xacro:franka-kinematics name="joint1" config="${kinematics}"/>
+      <parent link="${arm_id}_link0"/>
+      <child link="${arm_id}_link1"/>
+      <axis xyz="0 0 1"/>
+      <xacro:franka-limits name="joint1" config="${joint_limits}"/>
+      <xacro:franka-dynamics name="joint1" config="${dynamics}"/>
+    </joint>
+
+    <xacro:franka_link name="link2"/>
+
+    <joint name="${arm_id}_joint2" type="revolute">
+      <xacro:franka-kinematics name="joint2" config="${kinematics}"/>
+      <parent link="${arm_id}_link1"/>
+      <child link="${arm_id}_link2"/>
+      <axis xyz="0 0 1"/>
+      <xacro:franka-limits name="joint2" config="${joint_limits}"/>
+      <xacro:franka-dynamics name="joint2" config="${dynamics}"/>
+    </joint>
+
+    <xacro:franka_link name="link3"/>
+
+    <joint name="${arm_id}_joint3" type="revolute">
+      <xacro:franka-kinematics name="joint3" config="${kinematics}"/>
+      <parent link="${arm_id}_link2"/>
+      <child link="${arm_id}_link3"/>
+      <axis xyz="0 0 1"/>
+      <xacro:franka-limits name="joint3" config="${joint_limits}"/>
+      <xacro:franka-dynamics name="joint3" config="${dynamics}"/>
+    </joint>
+
+    <xacro:franka_link name="link4"/>
+
+    <joint name="${arm_id}_joint4" type="revolute">
+      <xacro:franka-kinematics name="joint4" config="${kinematics}"/>
+      <parent link="${arm_id}_link3"/>
+      <child link="${arm_id}_link4"/>
+      <axis xyz="0 0 1"/>
+      <xacro:franka-limits name="joint4" config="${joint_limits}"/>
+      <xacro:franka-dynamics name="joint4" config="${dynamics}"/>
+    </joint>
+
+    <xacro:franka_link name="link5"/>
+
+    <joint name="${arm_id}_joint5" type="revolute">
+      <xacro:franka-kinematics name="joint5" config="${kinematics}"/>
+      <parent link="${arm_id}_link4"/>
+      <child link="${arm_id}_link5"/>
+      <axis xyz="0 0 1"/>
+      <xacro:franka-limits name="joint5" config="${joint_limits}"/>
+      <xacro:franka-dynamics name="joint5" config="${dynamics}"/>
+    </joint>
+
+    <xacro:franka_link name="link6"/>
+
+    <joint name="${arm_id}_joint6" type="revolute">
+      <xacro:franka-kinematics name="joint6" config="${kinematics}"/>
+      <parent link="${arm_id}_link5"/>
+      <child link="${arm_id}_link6"/>
+      <axis xyz="0 0 1"/>
+      <xacro:franka-limits name="joint6" config="${joint_limits}"/>
+      <xacro:franka-dynamics name="joint6" config="${dynamics}"/>
+    </joint>
+
+    <xacro:franka_link name="link7" rpy="0 0 ${pi/4}"/>
+
+    <joint name="${arm_id}_joint7" type="revolute">
+      <xacro:franka-kinematics name="joint7" config="${kinematics}"/>
+      <parent link="${arm_id}_link6"/>
+      <child link="${arm_id}_link7"/>
+      <axis xyz="0 0 1"/>
+      <xacro:franka-limits name="joint7" config="${joint_limits}"/>
+      <xacro:franka-dynamics name="joint7" config="${dynamics}"/>
+    </joint>
+
+    <xacro:if value="${has_wrench_sensor}">
+      <link name="${arm_id}_link8">
+        <visual name="${arm_id}_wrench_sensor_visual">
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://${description_pkg}/meshes/minder1/visual/sri_m4313m2b.dae"/>
+          </geometry>
+        </visual>
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://${description_pkg}/meshes/minder1/collision/sri_m4313m2b.stl"/>
+          </geometry>
+        </collision>
+      </link>
+    </xacro:if>
+
+    <xacro:unless value="${has_wrench_sensor}">
+      <link name="${arm_id}_link8"/>
+    </xacro:unless>
+
+    <joint name="${arm_id}_joint8" type="fixed">
+      <xacro:franka-kinematics name="joint8" config="${kinematics}"/>
+      <parent link="${arm_id}_link7"/>
+      <child link="${arm_id}_link8"/>
+    </joint>
+
+    <xacro:if value="${right_angle_adapter}">
+      <link name="${arm_id}_link9">
+        <visual name="${arm_id}_right_angle_adapter_visual">
+          <origin xyz="0 0 0" rpy="1.570796326794897 0 -1.570796326794897"/>
+          <geometry>
+            <mesh filename="package://${description_pkg}/meshes/minder1/visual/right_angle_adapter.dae"/>
+          </geometry>
+        </visual>
+        <collision>
+          <origin xyz="0 0 0" rpy="1.570796326794897 0 -1.570796326794897"/>
+          <geometry>
+            <mesh filename="package://${description_pkg}/meshes/minder1/collision/right_angle_adapter.stl"/>
+          </geometry>
+        </collision>
+      </link>
+    </xacro:if>
+
+    <xacro:unless value="${right_angle_adapter}">
+      <link name="${arm_id}_link9"/>
+    </xacro:unless>
+
+    <xacro:if value="${has_wrench_sensor}">
+      <joint name="${arm_id}_joint9" type="fixed">
+        <xacro:franka-kinematics name="joint9_with_wrench_sensor" config="${kinematics}"/>
+        <parent link="${arm_id}_link8"/>
+        <child link="${arm_id}_link9"/>
+      </joint>
+    </xacro:if>
+
+    <xacro:unless value="${has_wrench_sensor}">
+      <joint name="${arm_id}_joint9" type="fixed">
+        <xacro:franka-kinematics name="joint9_without_wrench_sensor" config="${kinematics}"/>
+        <parent link="${arm_id}_link8"/>
+        <child link="${arm_id}_link9"/>
+      </joint>
+    </xacro:unless>
+
+  </xacro:macro>
+</robot>

@@ -1,0 +1,25 @@
+{
+    "task_name": "Congee Serving Demo", 
+    "expected_duration": 25, 
+    "step_details": [
+        {
+            "step_id": 0, 
+            "step_type": "sleep", 
+            "sleep_time": 2,
+            "description": "initial_sleep"
+        },
+        {
+            "step_id": 1, 
+            "step_type": "two_arms_separated_operation", 
+            "subtask_left": "task01.json", 
+            "subtask_right": "task01.json", 
+            "description": "open_lid"
+        }, 
+        {
+            "step_id": 2, 
+            "step_type": "sleep", 
+            "sleep_time": 2,
+            "description": "final_sleep"
+        }
+    ]
+}
